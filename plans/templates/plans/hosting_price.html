@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hosting Price Checker</title>
+</head>
+<body>
+    <h1>Check GoDaddy Hosting Price</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="card_index">Enter Hosting Card Index:</label>
+        <input type="number" name="card_index" id="card_index" value="0">
+        <button type="submit">Get Price</button>
+    </form>
+
+    {% if price %}
+        <h2>Price: {{ price }}</h2>
+    {% endif %}
+</body>
+</html>
