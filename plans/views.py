@@ -1,26 +1,10 @@
-
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from .models import HostingPlan
-from .utils import get_hosting_price
-
-
 
 def home(request):
-    plans = HostingPlan.objects.all()
+    plans = HostingPlan.objects.all().order_by('provider_name') 
     return render(request, "plans/home.html", {"plans": plans})
 
-
-
-def hosting_price(request):
-    plans = HostingPlan.objects.all()  # Make sure there’s data in DB
-    return render(request, 'hosting/hosting_price.html', {'plans': plans})
-
-def hosting_price_view(request):
-    url = "https://www.godaddy.com/hosting/web-hosting"
-    price = None
-
-    if request.method == "POST":
-        card_index = int(request.POST.get("card_index", 0))
-        price = get_hosting_price(url, card_index)
-
-    return render(request, "plans/hosting_price.html", {"price": price})
+def provider_detail(request, pk):
+    plan = get_object_or_404(HostingPlan, pk=pk)
+    return render(request, "plans/provider_detail.html", {"plan": plan})

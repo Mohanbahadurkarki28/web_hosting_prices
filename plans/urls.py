@@ -1,7 +1,7 @@
 from django.urls import path
-from . import views
+from .views import home, provider_detail
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    # path('provider/<slug:slug>/', views.provider_detail, name='provider_detail'),
+    path('', home, name='home'),
+    path('provider/<int:pk>/', provider_detail, name='provider_detail'),
 ]
